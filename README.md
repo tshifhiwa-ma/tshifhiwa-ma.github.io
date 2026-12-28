@@ -14,7 +14,8 @@ Open `http://localhost:8000` in a browser. No build step is required. GitHub Pag
 
 ## Maintaining the site
 
-- Edit the HTML pages directly to update the portfolio and contact information.
-- `css/modern.css` contains the portfolio refresh and is loaded after the original template styles. The older Sass and template assets are retained for the standalone and legacy pages.
+- Edit the HTML pages directly to update the portfolio and contact information. The header and footer are repeated on the pages that use them, so apply changes to each.
+- All styling is in `css/site.css`; the colours for the light and dark themes are variables at the top of that file.
+- `js/site.js` handles the theme toggle, mobile menu and scroll animations. The site has no library dependencies.
 - The contact form submits to FormSubmit and redirects to `thankyou.html` on the published site. Submissions depend on that external service and its configuration; test the live form after changing it.
-- The resume and PC repairs price list are hosted externally. Verify those links and personal details periodically.
+- The résumé is `files/Tshifhiwa_Mavhunga_CV.pdf`; replace that file to update it. The PC repairs price list is hosted on Google Drive.
