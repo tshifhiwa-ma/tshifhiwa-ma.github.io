@@ -101,21 +101,29 @@
 	// Owl Carousel
 	var owlCarouselFeatureSlide = function() {
 		var owl = $('.owl-carousel');
+		owl.on('initialized.owl.carousel translated.owl.carousel refreshed.owl.carousel', function() {
+			$(this).find('.owl-item').each(function() {
+				var inactive = !$(this).hasClass('active');
+				this.inert = inactive;
+				$(this).attr('aria-hidden', inactive ? 'true' : 'false');
+			});
+		});
 		owl.owlCarousel({
 			animateOut: 'fadeOut',
 		   animateIn: 'fadeIn',
-		   autoplay: true,
-		   loop:true,
+		   autoplay: false,
+		   loop:false,
 		   margin:0,
 		   nav: true,
+		   navElement: 'button',
 		   dots: false,
 		   autoHeight: true,
 		   mouseDrag: false,
 		   autoplayHoverPause: false,
 		   items: 1,
 		   navText: [
-		      "<i class='icon-arrow-left3 owl-direction'></i>",
-		      "<i class='icon-arrow-right3 owl-direction'></i>"
+			  "<span class='sr-only'>Previous slide</span><i aria-hidden='true' class='icon-arrow-left3 owl-direction'></i>",
+			  "<span class='sr-only'>Next slide</span><i aria-hidden='true' class='icon-arrow-right3 owl-direction'></i>"
 	     	]
 		});
 		var owl1 = $('.owl-carousel1');

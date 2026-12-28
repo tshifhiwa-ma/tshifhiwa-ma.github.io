@@ -1,11 +1,11 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<title>Tshifhiwa Joel Madilonga</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="" />
+    <meta name="description" content="Contact Tshifhiwa Madilonga about software development and collaboration." />
 	<meta name="keywords" content="" />
 	<meta name="author" content="" />
 
@@ -40,6 +40,7 @@
 	<link rel="stylesheet" href="css/magnific-popup.css">
 
 	<link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modern.css">
 
 
 	<!-- Modernizr JS -->
@@ -52,7 +53,7 @@
 </head>
 <body>
 
-	<nav id="colorlib-main-nav" role="navigation">
+    <nav id="colorlib-main-nav" aria-label="Main navigation">
 		<a href="#" class="js-colorlib-nav-toggle colorlib-nav-toggle active"><i></i></a>
 		<div class="js-fullheight colorlib-table">
 			<div class="colorlib-table-cell js-fullheight">
@@ -64,7 +65,7 @@
 								<li><a href="about.html"><span>About</span></a></li>
 								<li><a href="services.html"><span>Services</span></a></li>
 								<!--<li><a href="work.html"><span>Work</span></a></li>-->
-								<li class="active"><a href="contact.html"><span>Contact</span></a></li>
+                                <li class="active"><a href="contact.html" aria-current="page"><span>Contact</span></a></li>
 							</ul>
 						</div>
 					</div>
@@ -91,7 +92,7 @@
 			<div class="container">
 				<div class="row">
 					<div class="col-md-12 col-md-offset-0 text-center animate-box intro-heading intro-heading-2">
-						<span>Contact</span>
+                        <h1>Contact</h1>
 					</div>
 				</div>
 				<div class="row">
@@ -101,7 +102,7 @@
 								<h3>Address</h3>
 								<ul class="contact-info">
 									<li><span><i class="icon-map2"></i></span>23A 10th Ave, Rivonia, Sandton, 2128</li>
-									<li><span><i class="icon-phone4"></i></span>072 992 3484</li>
+                                    <li><span><i class="icon-phone4"></i></span><a href="tel:0729923484">072 992 3484</a></li>
 									<li><span><i class="icon-envelope2"></i></span><a href="mailto: Tshifhiwa667@gmail.com?subject= Personal Profile :">Tshifhiwa667@gmail.com</a></li>
 									<!--<li><span><i class="icon-globe3"></i></span><a href="https://gift-23.github.io">The Minimalist</a></li>-->
 								</ul>
@@ -114,17 +115,20 @@
 										<input type="hidden" name="_next" value="https://tshifhiwa-ma.github.io/thankyou.html">
 										<div class="col-md-6">
 											<div class="form-group">
-												<input type="text" name="name" class="form-control" placeholder="Name" required>
+                                                    <label for="contact-name">Name</label>
+                                                    <input id="contact-name" type="text" name="name" class="form-control" autocomplete="name" required>
 											</div>
 										</div>
 										<div class="col-md-6">
 											<div class="form-group">
-												<input type="email" name="email" class="form-control" placeholder="Email Address" required>
+                                                    <label for="contact-email">Email address</label>
+                                                    <input id="contact-email" type="email" name="email" class="form-control" autocomplete="email" required>
 											</div>
 										</div>
 										<div class="col-md-12">
 											<div class="form-group">
-												<textarea type="text" name="message" placeholder="Message" class="form-control" cols="30" rows="7" required></textarea>
+                                                    <label for="contact-message">Message</label>
+                                                    <textarea id="contact-message" name="message" class="form-control" cols="30" rows="7" required></textarea>
 											</div>
 										</div>
 										<div class="col-md-12">
