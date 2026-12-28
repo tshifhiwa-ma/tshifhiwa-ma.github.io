@@ -141,7 +141,7 @@ p {
 }
 
 .narrow {
-    max-width: 76rem;
+    max-width: 62rem;
 }
 
 .skip-link {
@@ -886,120 +886,6 @@ p {
     padding-top: 1rem;
     border-top: 1px solid var(--border);
     font-size: 0.875rem;
-}
-
-/* Fill the width on larger screens */
-
-.cards .checks {
-    columns: 2 13rem;
-}
-
-.cards .checks li {
-    break-inside: avoid;
-}
-
-@media (min-width: 900px) {
-    .hero-grid:not(:has(.portrait)) .hero-text {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-        gap: 3rem;
-    }
-
-    .hero-grid:not(:has(.portrait)) h1 {
-        margin: 0;
-        font-size: clamp(2.2rem, 4.4vw, 4.4rem);
-    }
-
-    .hero-text > div > :last-child {
-        margin-bottom: 0;
-    }
-
-    .page-intro {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        align-items: end;
-        gap: 3rem;
-    }
-
-    .page-intro h1,
-    .page-intro .lead,
-    .page-hero h1:last-child {
-        margin-bottom: 0;
-    }
-
-    .timeline > li {
-        display: grid;
-        grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-        column-gap: 2rem;
-        align-content: start;
-        justify-items: start;
-    }
-
-    .timeline > li > * {
-        grid-column: 1;
-    }
-
-    .timeline > li > .checks {
-        grid-column: 2;
-        grid-row: 1 / span 4;
-        columns: 2 20rem;
-    }
-
-    .timeline > li > .checks li {
-        break-inside: avoid;
-    }
-
-    .timeline:not(:has(.checks)) {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        column-gap: 2rem;
-    }
-
-    .timeline:not(:has(.checks)) > li {
-        display: block;
-        padding-bottom: 0;
-    }
-
-    .timeline:not(:has(.checks)) > li::before {
-        display: none;
-    }
-
-    .contact-grid {
-        align-items: stretch;
-    }
-
-    .contact-list {
-        height: 100%;
-        align-content: space-between;
-    }
-
-    .cta {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: center;
-        column-gap: 2rem;
-        padding-inline: 2.5rem;
-        text-align: left;
-    }
-
-    .cta h2,
-    .cta p {
-        grid-column: 1;
-        margin: 0;
-    }
-
-    .cta .actions {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-        margin: 0;
-    }
-}
-
-@media (min-width: 1500px) {
-    .cards-2 {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
 }
 
 /* Motion */
