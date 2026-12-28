@@ -23,6 +23,8 @@
     --hero-eyebrow: #ffffff;
     --hero-bg: linear-gradient(135deg, #525252, #6b6b6b);
     --cta-bg: #4a4a4a;
+    --error: #b3261e;
+    --ok: #1b6e3c;
     --shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.3);
     --radius: 20px;
     color-scheme: light;
@@ -45,6 +47,8 @@
     --hero-accent: #ff6b63;
     --hero-eyebrow: #ff6b63;
     --cta-bg: #2a2a2e;
+    --error: #ff8a80;
+    --ok: #6fd393;
     --shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.8);
     color-scheme: dark;
 }
@@ -712,6 +716,7 @@ p {
 
 .field {
     display: grid;
+    align-content: start;
     gap: 0.4rem;
     font-size: 0.9rem;
     font-weight: 700;
@@ -741,6 +746,38 @@ p {
 .field input:focus,
 .field textarea:focus {
     border-color: var(--accent);
+}
+
+.field input[aria-invalid="true"] {
+    border-color: var(--error);
+}
+
+.field-hint {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.field-hint:empty {
+    display: none;
+}
+
+.field-hint.is-error {
+    color: var(--error);
+}
+
+.field-hint.is-ok {
+    color: var(--ok);
+}
+
+.field-hint button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
 }
 
 .form .btn {

@@ -78,13 +78,15 @@
                         <input type="hidden" name="_subject" value="Personal Profile : Contact / Enquiry">
                         <input type="hidden" name="_next" value="https://tshifhiwa-ma.github.io/thankyou.html">
                         <label class="field">Name
-                            <input type="text" name="name" autocomplete="name" required>
+                            <input type="text" name="name" autocomplete="name" autocapitalize="words" spellcheck="false" required>
                         </label>
-                        <label class="field">Email address
-                            <input type="email" name="email" autocomplete="email" required>
-                        </label>
+                        <div class="field">
+                            <label for="email">Email address</label>
+                            <input type="email" id="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="email-hint" required>
+                            <p class="field-hint" id="email-hint" aria-live="polite"></p>
+                        </div>
                         <label class="field full">Message
-                            <textarea name="message" rows="7" required></textarea>
+                            <textarea name="message" rows="7" lang="en-ZA" autocapitalize="sentences" spellcheck="true" required></textarea>
                         </label>
                         <button class="btn btn-primary full" type="submit">Send message<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
                     </form>

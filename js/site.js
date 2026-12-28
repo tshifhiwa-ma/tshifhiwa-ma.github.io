@@ -42,6 +42,109 @@
         });
     }
 
+    var email = document.getElementById('email');
+    var emailHint = document.getElementById('email-hint');
+    if (email && emailHint) {
+        var domains = ['gmail.com', 'googlemail.com', 'ymail.com', 'mail.com', 'yahoo.com', 'yahoo.co.uk', 'yahoo.co.za',
+            'outlook.com', 'hotmail.com', 'hotmail.co.uk', 'hotmail.co.za', 'live.com', 'live.co.za', 'icloud.com',
+            'webmail.co.za', 'mweb.co.za', 'telkomsa.net', 'vodamail.co.za'];
+        var formatMessage = 'Enter a full email address, like name@example.com.';
+        var emailTimer;
+        var emailVisited = false;
+        var shownHint = '';
+
+        // True when one added, missing, wrong or swapped letter separates the two.
+        var isOneTypo = function (typed, known) {
+            if (typed === known || Math.abs(typed.length - known.length) > 1) {
+                return false;
+            }
+            var i = 0;
+            while (typed[i] === known[i]) {
+                i++;
+            }
+            if (typed.length === known.length) {
+                return typed.slice(i + 1) === known.slice(i + 1) ||
+                    (typed[i] === known[i + 1] && typed[i + 1] === known[i] && typed.slice(i + 2) === known.slice(i + 2));
+            }
+            return typed.length > known.length ?
+                typed.slice(i + 1) === known.slice(i) :
+                typed.slice(i) === known.slice(i + 1);
+        };
+
+        var suggestEmail = function (value) {
+            var at = value.lastIndexOf('@') + 1;
+            var domain = value.slice(at).toLowerCase();
+            if (domains.indexOf(domain) !== -1) {
+                return '';
+            }
+            var match = domains.filter(function (known) {
+                return isOneTypo(domain, known);
+            })[0] || domain.replace(/\.(con|cmo|comm|ocm|vom|xom)$/, '.com');
+            return match === domain ? '' : value.slice(0, at) + match;
+        };
+
+        var isFullEmail = function () {
+            email.setCustomValidity('');
+            var valid = email.validity.valid && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value);
+            if (email.value && !valid) {
+                email.setCustomValidity(formatMessage);
+            }
+            return valid;
+        };
+
+        var showEmailHint = function () {
+            var value = email.value;
+            var valid = isFullEmail();
+            var state = '';
+            var message = '';
+            var suggestion = '';
+
+            if (value && !valid) {
+                if (emailVisited || value.indexOf('@') !== -1) {
+                    state = 'is-error';
+                    message = formatMessage;
+                }
+            } else if (value) {
+                suggestion = suggestEmail(value);
+                state = suggestion ? 'is-warning' : 'is-ok';
+                message = suggestion ? 'Did you mean ' : '\u2713 Email address looks good.';
+            }
+
+            // Rebuilding an unchanged hint on blur would swallow a click on the suggestion.
+            if (shownHint === message + suggestion) {
+                return;
+            }
+            shownHint = message + suggestion;
+            emailHint.className = 'field-hint ' + state;
+            emailHint.textContent = message;
+            email.setAttribute('aria-invalid', String(state === 'is-error'));
+
+            if (suggestion) {
+                var fix = document.createElement('button');
+                fix.type = 'button';
+                fix.textContent = suggestion;
+                fix.addEventListener('click', function () {
+                    email.value = suggestion;
+                    showEmailHint();
+                    email.focus();
+                });
+                emailHint.append(fix, '?');
+            }
+        };
+
+        email.addEventListener('input', function () {
+            isFullEmail();
+            clearTimeout(emailTimer);
+            emailTimer = setTimeout(showEmailHint, 600);
+        });
+
+        email.addEventListener('blur', function () {
+            emailVisited = true;
+            clearTimeout(emailTimer);
+            showEmailHint();
+        });
+    }
+
     var year = document.querySelector('[data-year]');
     if (year) {
         year.textContent = new Date().getFullYear();
