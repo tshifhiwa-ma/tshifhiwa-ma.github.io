@@ -143,6 +143,51 @@
             clearTimeout(emailTimer);
             showEmailHint();
         });
+
+        email.form.addEventListener('reset', function () {
+            emailVisited = false;
+            clearTimeout(emailTimer);
+            // The reset event fires before the values are cleared.
+            setTimeout(showEmailHint);
+        });
+    }
+
+    var form = document.querySelector('.form');
+    var formStatus = document.getElementById('form-status');
+    if (form && formStatus && window.fetch) {
+        var sendButton = form.querySelector('[type="submit"]');
+        var sendLabel = sendButton.innerHTML;
+
+        var setStatus = function (state, message) {
+            formStatus.className = 'form-status full ' + state;
+            formStatus.textContent = message;
+        };
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            sendButton.disabled = true;
+            sendButton.textContent = 'Sending\u2026';
+            setStatus('', '');
+
+            fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+                method: 'POST',
+                headers: { Accept: 'application/json' },
+                body: new FormData(form)
+            }).then(function (response) {
+                return response.json();
+            }).then(function (result) {
+                if (String(result.success) !== 'true') {
+                    throw new Error(result.message);
+                }
+                form.reset();
+                setStatus('is-ok', '\u2713 Thanks, your message has been sent. I\u2019ll get back to you soon.');
+            }).catch(function () {
+                setStatus('is-error', 'Sorry, your message could not be sent. Please try again or email me at Tshifhiwa667@gmail.com.');
+            }).then(function () {
+                sendButton.disabled = false;
+                sendButton.innerHTML = sendLabel;
+            });
+        });
     }
 
     var year = document.querySelector('[data-year]');

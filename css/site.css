@@ -770,6 +770,29 @@ p {
     color: var(--ok);
 }
 
+.form-status {
+    margin: 0;
+    font-weight: 700;
+}
+
+.form-status:empty {
+    display: none;
+}
+
+.form-status.is-error {
+    color: var(--error);
+}
+
+.form-status.is-ok {
+    color: var(--ok);
+}
+
+.btn:disabled {
+    opacity: 0.7;
+    cursor: progress;
+    transform: none;
+}
+
 .field-hint button {
     padding: 0;
     border: 0;
