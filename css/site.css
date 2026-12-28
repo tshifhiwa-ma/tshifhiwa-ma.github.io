@@ -1,3 +1,11 @@
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("../fonts/plus-jakarta-sans.woff2") format("woff2");
+}
+
 :root {
     --bg: #f7f8fc;
     --surface: #ffffff;
@@ -423,6 +431,10 @@ p {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 1.25rem;
+}
+
+.cards-2 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
 }
 
 .card {
