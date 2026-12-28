@@ -60,6 +60,7 @@
 }
 
 html {
+    font-size: clamp(100%, 0.97vw, 120%);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
 }
@@ -135,12 +136,12 @@ p {
 }
 
 .container {
-    width: min(1120px, 100% - 2.5rem);
+    width: min(110rem, 100% - clamp(2rem, 5vw, 6rem));
     margin-inline: auto;
 }
 
 .narrow {
-    max-width: 760px;
+    max-width: 62rem;
 }
 
 .skip-link {
@@ -254,7 +255,7 @@ p {
     display: flex;
     flex-wrap: wrap;
     gap: 0.8rem;
-    margin-top: 1.75rem;
+    margin-top: 1.25rem;
 }
 
 .btn {
@@ -303,7 +304,7 @@ p {
 .hero {
     position: relative;
     overflow: hidden;
-    padding-block: clamp(2.5rem, 7vw, 6rem);
+    padding-block: clamp(1.5rem, 3vw, 3rem);
 }
 
 .hero,
@@ -361,7 +362,7 @@ p {
 }
 
 .lead {
-    max-width: 36rem;
+    max-width: 60rem;
     color: var(--muted);
     font-size: 1.15rem;
 }
@@ -370,7 +371,7 @@ p {
     display: flex;
     flex-wrap: wrap;
     gap: 1.25rem;
-    margin-top: 1.75rem;
+    margin-top: 1.25rem;
 }
 
 .socials a {
@@ -438,13 +439,13 @@ p {
 
 .page-hero {
     position: relative;
-    padding-block: clamp(3rem, 7vw, 5rem);
+    padding-block: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 /* Sections */
 
 .section {
-    padding-block: clamp(3rem, 7vw, 5.5rem);
+    padding-block: clamp(1.75rem, 3.5vw, 3rem);
 }
 
 .section-alt {
@@ -453,8 +454,8 @@ p {
 }
 
 .section-head {
-    max-width: 40rem;
-    margin-bottom: 2.5rem;
+    max-width: 60rem;
+    margin-bottom: 1.5rem;
 }
 
 .cards {
@@ -464,11 +465,11 @@ p {
 }
 
 .cards-2 {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(420px, 40%)), 1fr));
 }
 
 .card {
-    padding: 1.75rem;
+    padding: 1.5rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
@@ -640,8 +641,8 @@ p {
 /* Call to action */
 
 .cta {
-    margin-block: clamp(3rem, 7vw, 5.5rem);
-    padding: clamp(2rem, 6vw, 4rem) 1.5rem;
+    margin-block: clamp(1.75rem, 3.5vw, 3rem);
+    padding: clamp(1.5rem, 3vw, 2.5rem) 1.5rem;
     border-radius: 28px;
     background: var(--cta-bg);
     color: #fff;
@@ -848,7 +849,7 @@ p {
 /* Footer */
 
 .site-footer {
-    padding-block: 3rem 2rem;
+    padding-block: 1.75rem 1.25rem;
     border-top: 1px solid var(--border);
     background: var(--surface);
 }
@@ -881,8 +882,8 @@ p {
 }
 
 .copyright {
-    margin: 2rem 0 0;
-    padding-top: 1.5rem;
+    margin: 1.25rem 0 0;
+    padding-top: 1rem;
     border-top: 1px solid var(--border);
     font-size: 0.875rem;
 }
